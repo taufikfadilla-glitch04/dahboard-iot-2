@@ -1,4 +1,4 @@
-# AmbulanceCare (versi Cloudflare)
+# AmbulanceCare
 
 Dashboard Warga, Dashboard Pusat UGD, backend, dan firmware ESP32. Berjalan di Cloudflare Workers dengan database D1, jadi bisa diakses publik lewat internet tanpa komputer yang harus menyala terus.
 
