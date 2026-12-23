@@ -1,0 +1,13 @@
+name = "ambulancecare"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ambulancecare"
+database_id = "8b6add14-f909-4d08-806f-634c35945ae9"

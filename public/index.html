@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AmbulanceCare – Minta Ambulans</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f1b2d;--mut:#64748b;--line:#e2e8f0;--red:#e11d48;--blue:#2563eb;--ok:#16a34a;--amb:#f59e0b;--vio:#7c3aed;--tea:#0d9488;--map:#e3edf4;--road:#fff;--water:#c3dcef;--soft:#fff1f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#131c2e;--ink:#e8eef8;--mut:#90a0b8;--line:#22304a;--map:#16212f;--road:#25334a;--water:#12304a;--soft:#2a1620;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1220;--card:#131c2e;--ink:#e8eef8;--mut:#90a0b8;--line:#22304a;--map:#16212f;--road:#25334a;--water:#12304a;--soft:#2a1620;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+.in{max-width:1280px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.lg{width:32px;height:32px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center}
+.logo b{color:var(--red)}
+nav{display:flex;background:var(--bg);border-radius:99px;padding:4px}
+nav a{padding:6px 16px;border-radius:99px;color:var(--mut);text-decoration:none;font-weight:700;font-size:14px}
+nav a.on{background:var(--ink);color:var(--card)}
+#th{border:1px solid var(--line);background:none;color:var(--ink);width:36px;height:36px;border-radius:50%}
+main{max-width:1280px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:20px;line-height:1.3;margin:8px 0}h3{font-size:16px;margin:0}
+p{margin:0;color:var(--mut)}small{color:var(--mut);font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bd{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.b0{--c:var(--amb)}.b1{--c:var(--blue)}.b2{--c:var(--vio)}.b3{--c:var(--tea)}.b4{--c:var(--ok)}.b5{--c:var(--mut)}
+/* client */
+#cl{max-width:520px;margin:auto}
+.hero{text-align:center;padding:28px 18px;background:linear-gradient(180deg,var(--soft),var(--card) 60%)}
+.sos{width:190px;height:190px;margin:26px auto 22px;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 25%,#ff6b87,#e11d48 60%,#9f1239);box-shadow:0 0 0 10px rgba(225,29,72,.14),0 0 0 22px rgba(225,29,72,.07),0 18px 40px rgba(225,29,72,.4);display:grid;place-content:center;font-size:46px;font-weight:800;letter-spacing:1px;animation:bt 2.2s infinite}
+.sos small{color:#ffe4e9;font-size:13px;font-weight:600;letter-spacing:0}
+@keyframes bt{50%{transform:scale(1.04)}}
+.how{display:flex;gap:8px;list-style:none;padding:0;margin:0;counter-reset:s}
+.how li{flex:1;font-size:12px;font-weight:600;color:var(--mut);counter-increment:s}
+.how li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700}
+.tip{font-size:14px;background:var(--soft)}.note{font-weight:700;text-align:center}
+.eta{font-size:15px;color:var(--mut)}.eta b{font-size:34px;color:var(--red);line-height:1}
+.meta{font-weight:600;margin:10px 0 4px}
+.two{display:flex;gap:10px;margin-top:12px}.two>*{flex:1}
+.go,.gh,.dg{border:0;border-radius:14px;padding:13px 14px;font-weight:700}
+.go{background:var(--red);color:#fff}.go:disabled{opacity:.4;cursor:not-allowed}
+.gh{background:var(--bg);color:var(--ink)}.dg{background:var(--ink);color:var(--card)}
+.lk{width:100%;margin-top:10px;background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px}
+.stp{display:flex;margin:14px 0}
+.stp>div{flex:1;text-align:center;font-size:11px;color:var(--mut);position:relative;line-height:1.25}
+.stp i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;background:var(--line);font-style:normal;font-weight:700;position:relative;z-index:1}
+.stp>div::before{content:"";position:absolute;top:12px;left:-50%;width:100%;height:3px;background:var(--line)}
+.stp>div:first-child::before{display:none}
+.stp .d i{background:var(--ok);color:#fff}.stp .d::before{background:var(--ok)}
+.stp .c i{background:var(--red);color:#fff;box-shadow:0 0 0 5px rgba(225,29,72,.2)}.stp .c::before{background:var(--ok)}
+.stp .c{color:var(--ink);font-weight:700}
+.map{width:100%;height:auto;display:block;border-radius:14px}
+.pl{animation:pl 1.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{50%{transform:scale(1.6);opacity:0}}
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(5,10,20,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.pn{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pn label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 14px;font-weight:600}
+.chips button.on{border-color:var(--red);background:var(--soft);color:var(--red)}
+input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.loc{margin:14px 0 4px;padding:10px 12px;border-radius:12px;background:var(--bg);font-weight:600;font-size:14px}
+.up{display:block;border:1.5px dashed var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--mut)!important;font-weight:600!important;cursor:pointer}
+#pv{width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-top:8px}
+.pn .go{width:100%;margin-top:16px;padding:16px;font-size:16px}
+/* pusat */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h1{font-size:24px;margin:0;margin-right:auto}
+.live{font-size:12px;font-weight:700;color:var(--ok)}.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pl 1.6s infinite}
+.sim{border:1.5px solid var(--red);background:var(--soft);color:var(--red);border-radius:12px;padding:8px 14px;font-weight:700}
+#kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:16px;padding:12px 16px}
+.kpi span{display:block;font-size:13px;color:var(--mut);font-weight:600}.kpi b{font-size:28px}
+.pg{display:grid;gap:16px;grid-template-columns:minmax(300px,380px) 1fr;align-items:start}
+.pg .card,.row3 .card{margin:0}.pr{display:grid;gap:16px}
+.row3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:16px}
+@media(max-width:860px){.pg{grid-template-columns:1fr}}
+#fc{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#fc button{border:0;border-radius:99px;padding:5px 12px;background:var(--bg);color:var(--mut);font-weight:700;font-size:13px}
+#fc button.on{background:var(--ink);color:var(--card)}
+#ls{max-height:520px;overflow:auto;display:grid;gap:8px}
+.it{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.it.s{border-color:var(--red);background:var(--soft)}.it div{display:flex;justify-content:space-between;gap:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kv small{display:block}.kv div{font-weight:600;font-size:14px}
+.ph{max-height:150px;border-radius:12px;display:block}
+.u{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.u>div{flex:1}.u small{display:block}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.bz{background:var(--blue)}
+#ol{background:#0a0f14;color:#7df9c4;border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,monospace;margin:12px 0 0;white-space:pre}
+.lgl{list-style:none;margin:8px 0 0;padding:0}.lgl li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.lgl time{font-weight:700;color:var(--mut);margin-right:8px}
+.mut{color:var(--mut)}
+#ts{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+#ts.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<header><div class="in">
+<a class="logo" href="/"><span class="lg">✚</span>Ambulance<b>Care</b></a>
+
+<button id="th" title="Ganti tema" aria-label="Ganti tema">◐</button>
+</div></header>
+<main><div id="off" class="card note" hidden>⚠️ Tidak terhubung ke server. Mencoba lagi…</div>
+<section id="vc"><div id="cl"></div></section>
+</main>
+<div id="sh" class="sheet" hidden><div class="pn">
+<div class="top"><h2 style="margin:0">Permintaan ambulans</h2><button class="gh" onclick="$('sh').hidden=1" aria-label="Tutup">✕</button></div>
+<label>Apa yang terjadi?</label><div class="chips" id="cc"></div>
+<label>Nama Anda</label><input id="nm" placeholder="Boleh dikosongkan">
+<label>Nomor HP</label><input id="hp" type="tel" placeholder="08…">
+<div class="loc" id="lc"></div>
+<label class="up">📷 Tambah foto situasi (opsional)<input id="ft" type="file" accept="image/*" hidden></label><img id="pv" alt="Foto" hidden>
+<button class="go" id="go" onclick="send()" disabled>Kirim permintaan sekarang</button>
+</div></div>
+<div id="ts"></div>
+<script>
+
+const $=id=>document.getElementById(id),ST=['Menunggu','Diterima','Dalam perjalanan','Tiba di lokasi','Selesai'],
+CATS=[['🚗','Kecelakaan'],['❤️','Nyeri dada'],['🧠','Stroke'],['🤰','Persalinan'],['🩸','Luka berat'],['❓','Lainnya']],
+MSG=['Permintaan terkirim. Menunggu petugas menerima…','Permintaan diterima. Petugas menyiapkan ambulans.','Ambulans sedang menuju lokasi Anda.','Ambulans sudah tiba. Silakan temui petugas.'];
+/* Prototipe: data disimpan di memori. Saat backend siap, ganti S.reqs dengan GET /api/requests,
+   send() dengan POST /api/requests, adv() dengan PATCH /api/requests/:id/status, cx() dengan POST /api/requests/:id/cancel. */
+const S={reqs:[],log:[],sel:null,mine:null,f:'Semua',q:'',cf:0,units:[
+{id:'AMB-01',lat:-5.431,lng:105.252,st:'Bertugas',sat:9,rssi:-61,spd:0},
+{id:'AMB-02',lat:-5.425,lng:105.283,st:'Siaga',sat:8,rssi:-67,spd:0},
+{id:'AMB-03',lat:-5.446,lng:105.26,st:'Siaga',sat:10,rssi:-58,spd:0}]};
+let n=100,cat=null,loc=null,pho=null;
+const U=id=>S.units.find(u=>u.id==id),R=id=>S.reqs.find(r=>r.id==id),
+hm=d=>d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),
+mk=o=>({id:'AC-'+(++n),name:'Pelapor',phone:'',cat:'Lainnya',src:'Web',st:0,cancel:0,unit:null,photo:null,time:new Date(),...o}),
+lg=t=>S.log.unshift({t:new Date(),x:t}),
+hav=(a,b)=>{const r=Math.PI/180,p=(b.lat-a.lat)*r,l=(b.lng-a.lng)*r,x=Math.sin(p/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(l/2)**2;return 12742*Math.asin(Math.sqrt(x))},
+near=r=>S.units.filter(u=>u.st=='Siaga').sort((a,b)=>hav(a,r)-hav(b,r)),
+etaOf=(u,r)=>Math.max(1,Math.round(hav(u,r)/40*60)),
+km=v=>v.toFixed(1).replace('.',',')+' km',
+lab=r=>r.cancel?'Dibatalkan':ST[r.st],bc=r=>r.cancel?5:r.st,
+free=r=>{const u=r.unit&&U(r.unit);if(u)u.st='Siaga'};
+let KEY='',mid=null;try{mid=localStorage.getItem('acid')}catch(e){}
+const api=async(p,o={})=>{const r=await fetch('/api'+p,{...o,headers:{'Content-Type':'application/json','x-key':KEY}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Gagal ('+r.status+')'),{status:r.status});return d},
+hyd=r=>({...r,time:new Date(r.time)});
+const P=o=>[Math.max(14,Math.min(586,(o.lng-105.23)/.07*600)),Math.max(14,Math.min(386,(-5.4-o.lat)/.06*400))];
+function map(rs,us,fo){let s=`<svg class="map" viewBox="0 0 600 400" role="img" aria-label="Peta lokasi"><rect width="600" height="400" fill="var(--map)"/><path d="M0 330Q150 280 300 320T600 270V400H0Z" fill="var(--water)"/><g stroke="var(--road)" fill="none" stroke-linecap="round"><path d="M0 120H600M0 250H600M120 0V400M300 0V400M470 0V400" stroke-width="9"/><path d="M0 60L600 210" stroke-width="6"/></g>`;
+rs.forEach(r=>{if(r.cancel||r.st>3)return;const u=r.unit&&U(r.unit);if(u){const[a,b]=P(u),[c,d]=P(r);s+=`<path d="M${a} ${b}L${c} ${d}" stroke="var(--blue)" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>`}});
+rs.forEach(r=>{if(r.cancel||r.st>3)return;const[x,y]=P(r),f=r.id==fo;s+=`<g transform="translate(${x} ${y})"><circle r="${f?22:14}" fill="var(--red)" opacity=".2" class="pl"/><circle r="7" fill="var(--red)" stroke="#fff" stroke-width="2.5"/>${f?'<circle r="13" fill="none" stroke="var(--red)" stroke-width="2"/>':''}</g>`});
+us.forEach(u=>{const[x,y]=P(u);s+=`<g transform="translate(${x} ${y})"><rect x="-12" y="-12" width="24" height="24" rx="7" fill="${u.st=='Siaga'?'var(--ok)':'var(--blue)'}" stroke="#fff" stroke-width="2"/><path d="M-5 0H5M0-5V5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><text y="27" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${u.id}</text></g>`});
+return s+'</svg>'}
+const stp=r=>`<div class="stp">${ST.map((s,i)=>{const d=i<r.st||r.st==4;return`<div class="${d?'d':i==r.st?'c':''}"><i>${d?'✓':i+1}</i>${s}</div>`}).join('')}</div>`;
+/* ---- Warga ---- */
+function rc(){const r=S.mine,a=r&&!r.cancel&&r.st<4;let h='';
+if(r&&!a)h+=`<div class="card note">${r.cancel?'Permintaan dibatalkan.':'✅ Layanan selesai. Semoga lekas pulih.'}</div>`;
+if(!a)h+=`<div class="card hero"><h1>Butuh ambulans?</h1><p>Tekan tombol SOS, pilih kejadian, lalu kirim.</p><button class="sos" onclick="openSheet()">SOS<small>Panggil ambulans</small></button><ol class="how"><li>Tekan SOS</li><li>Pilih kejadian</li><li>Pantau ambulans</li></ol></div><div class="card tip">☎️ Kondisi sangat gawat? Anda juga bisa menelepon <b>119</b>.</div>`;
+else{const u=r.unit&&U(r.unit);h+=`<div class="card"><div class="top"><small>${r.id}</small><span class="bd b${r.st}">${lab(r)}</span></div><h2>${MSG[r.st]}</h2>${r.st==2&&u?`<div class="eta"><b>${etaOf(u,r)}</b> menit lagi</div>`:''}${stp(r)}${map([r],u?[u]:[],r.id)}<div class="meta">${u?'🚑 '+u.id+' · ':''}${r.cat}</div><p>Tetap di lokasi dan biarkan HP menyala.</p>${S.cf?`<div class="two"><button class="gh" onclick="S.cf=0;render()">Tidak jadi</button><button class="dg" onclick="cx('${r.id}')">Ya, batalkan</button></div>`:`<button class="lk" onclick="S.cf=1;render()">Batalkan permintaan</button>`}</div>`}
+$('cl').innerHTML=h}
+function openSheet(){cat=null;loc=null;pho=null;$('pv').hidden=1;$('nm').value=$('hp').value='';
+$('cc').innerHTML=CATS.map(([e,l])=>`<button onclick="setCat('${l}',this)">${e} ${l}</button>`).join('');
+$('lc').textContent='📍 Mencari lokasi Anda…';$('sh').hidden=0;chk();
+const set=(a,b,t)=>{loc={lat:a,lng:b};$('lc').textContent=t;chk()},demo=t=>set(-5.4285+Math.random()*.01,105.262+Math.random()*.02,t||'📍 Lokasi demo dipakai (izin lokasi tidak tersedia)');
+if(!navigator.geolocation)return demo();
+navigator.geolocation.getCurrentPosition(p=>{const a=p.coords.latitude,b=p.coords.longitude;set(a,b,'📍 Lokasi Anda terkunci ✓')},()=>demo(),{timeout:4000})}
+function setCat(l,el){cat=l;[...$('cc').children].forEach(b=>b.classList.toggle('on',b==el));chk()}
+function chk(){$('go').disabled=!(cat&&loc)}
+$('ft').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,640/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);pho=c.toDataURL('image/jpeg',.7);$('pv').src=pho;$('pv').hidden=0};i.src=URL.createObjectURL(f)};
+async function send(){if(!cat||!loc)return;$('go').disabled=true;
+try{const d=await api('/requests',{method:'POST',body:JSON.stringify({name:$('nm').value.trim(),phone:$('hp').value,cat,lat:loc.lat,lng:loc.lng,photo:pho})});
+mid=d.req.id;try{localStorage.setItem('acid',mid)}catch(e){}S.mine=hyd(d.req);S.cf=0;$('sh').hidden=1;toast('Permintaan terkirim ✓');render()}catch(e){toast(e.message);chk()}}
+async function cx(id){try{await api('/requests/'+id+'/cancel',{method:'POST'});S.cf=0;toast('Permintaan dibatalkan');sync()}catch(e){toast(e.message)}}
+async function sync(){if(!mid)return;try{const d=await api('/requests/'+mid);S.mine=hyd(d.req);if(d.unit)S.units=[d.unit];$('off').hidden=1;rc()}catch(e){if(e.status==404){mid=null;S.mine=null;try{localStorage.removeItem('acid')}catch(x){}rc()}else $('off').hidden=0}}
+function toast(t){const e=$('ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function render(){rc()}
+render();sync();setInterval(sync,3000);
+$('th').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+</script></body></html>
